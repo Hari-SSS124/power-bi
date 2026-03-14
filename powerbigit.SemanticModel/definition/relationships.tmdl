@@ -1,0 +1,12 @@
+relationship AutoDetected_7c076c3b-bfd4-4de0-9ed7-d064ae159866
+	fromColumn: Fact_Sales_5Years.CustomerID
+	toColumn: Dim_Customer.CustomerID
+
+relationship AutoDetected_0b657868-224e-4637-b401-e9e43356d595
+	fromColumn: Fact_Sales_5Years.ProductID
+	toColumn: Dim_Product.ProductID
+
+relationship 79ee499c-d125-3de2-e58f-008ca6876ce6
+	fromColumn: Fact_Sales_5Years.Date
+	toColumn: DateTable.Date
+

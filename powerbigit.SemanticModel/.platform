@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "powerbigit"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "976c2451-9c35-4234-9fd6-aa6f4e4b4679"
+  }
+}

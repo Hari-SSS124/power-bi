@@ -1,0 +1,48 @@
+table Parameter
+	lineageTag: 0d091999-87c1-4a70-958f-9d45fe2f19d8
+
+	column Parameter
+		lineageTag: a97d1110-7319-415c-9f41-b348bd041bde
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'Parameter Order'
+
+		relatedColumnDetails
+			groupByColumn: 'Parameter Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Fields'
+		isHidden
+		lineageTag: c301fda9-7874-45dc-a3ee-c93f37b4a5b6
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'Parameter Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Parameter Order'
+		isHidden
+		formatString: 0
+		lineageTag: 63644f09-3d17-4dba-8320-4917f4754d4e
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Parameter = calculated
+		mode: import
+		source =
+				{
+				    ("Category", NAMEOF('Dim_Product'[Category]), 0),
+				    ("ProductName", NAMEOF('Dim_Product'[ProductName]), 1)
+				}
+
+	annotation PBI_Id = 2c29a53c6cec44ccb46e1d8fb9def64a
+

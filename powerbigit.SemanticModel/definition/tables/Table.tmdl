@@ -1,0 +1,67 @@
+table Table
+	lineageTag: 93e9b3fc-9471-4df0-8391-85d5a025f8f9
+
+	measure allex2 = CALCULATE([Totalamount],ALLEXCEPT(DateTable,DateTable[year],DateTable[Mname]))
+		formatString: 0
+		lineageTag: 2da86dd5-df4c-444d-b438-232a3f84c148
+
+	measure allamount = CALCULATE([Totalamount],ALL(Fact_Sales_5Years))
+		formatString: 0
+		lineageTag: 2cfafad9-9170-4404-bed4-427df3a9b0a9
+
+	measure allexcept = CALCULATE([Totalamount],ALLEXCEPT(DateTable,DateTable[Mname]))
+		formatString: 0
+		lineageTag: 7aaca183-5c91-4116-895f-73b5559c6c03
+
+	measure allsel2 = CALCULATE([Totalamount],ALLSELECTED(DateTable[year],DateTable[Mname]))
+		formatString: 0
+		lineageTag: 2d5a60a3-a50f-405d-b774-eb34c69418d8
+
+	measure allselect = CALCULATE([Totalamount],ALLSELECTED(DateTable[Mname]))
+		formatString: 0
+		lineageTag: 2185d682-db88-4548-bd73-cacffe375184
+
+	measure Totalamount = SUM(Fact_Sales_5Years[TotalAmount])
+		formatString: 0
+		lineageTag: 24223cbb-903d-4579-8900-7f2f485f5c35
+
+	measure selectedvalues = SELECTEDVALUE(Dim_Customer[City],"NA")
+		lineageTag: fc064369-f8d8-437e-bd6b-fba3d65343c4
+
+	measure hasonevalue = HASONEVALUE(Dim_Customer[City])
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: b90d0693-ee85-4793-a9b4-ad31ea953747
+
+	measure isinscope = ISINSCOPE(Dim_Customer[City])
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4e3f3e04-861d-4e8e-aed0-523bd1be60e6
+
+	measure topproduct = ```
+			
+			var a = TOPN(1,ALL(Dim_Product[ProductName]),'Table'[Totalamount],DESC)
+			var b = CONCATENATEX(a,Dim_Product[ProductName],",")
+			RETURN b    
+			```
+		lineageTag: 0d2b1be5-e670-43ac-81b7-055547c7bb77
+
+	measure topproduct2 = ```
+			
+			var a = TOPN(1,ALL(Dim_Product[ProductName]),'Table'[Totalamount],DESC)
+			var b = CALCULATE('Table'[Totalamount],KEEPFILTERS(a))
+			RETURN b    
+			```
+		formatString: 0
+		lineageTag: eca78ccc-3584-4835-9537-06e2eac7079d
+
+	partition Table = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Changed Type",{"Column1"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

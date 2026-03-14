@@ -1,0 +1,29 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: en-IN
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Fact_Sales_5Years","Dim_Customer","Dim_Product","Table","Table (2)","Table (3)","Table (4)"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","CalcGroup","DevMode"]
+
+ref table Fact_Sales_5Years
+ref table Dim_Customer
+ref table Dim_Product
+ref table DateTable
+ref table Table
+ref table 'Table (2)'
+ref table 'Table 2'
+ref table grp
+ref table Parameter
+ref table 'Table (3)'
+ref table 'Table (4)'
+
+ref cultureInfo en-US
+

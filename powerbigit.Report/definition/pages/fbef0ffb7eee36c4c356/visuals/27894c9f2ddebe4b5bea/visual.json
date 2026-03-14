@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "27894c9f2ddebe4b5bea",
+  "position": {
+    "x": 359.46869070208732,
+    "y": 161.92283364958888,
+    "z": 0,
+    "height": 280.12650221378874,
+    "width": 280.12650221378874,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DateTable"
+                    }
+                  },
+                  "Property": "year"
+                }
+              },
+              "queryRef": "DateTable.year",
+              "nativeQueryRef": "year"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table"
+                    }
+                  },
+                  "Property": "Totalamount"
+                }
+              },
+              "queryRef": "Table.Totalamount",
+              "nativeQueryRef": "Totalamount"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

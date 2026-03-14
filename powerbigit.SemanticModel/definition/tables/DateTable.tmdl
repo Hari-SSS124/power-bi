@@ -1,0 +1,146 @@
+table DateTable
+	lineageTag: e77b5841-fcef-4e89-b25c-6a3de461689d
+
+	measure maxxproduct = MAXX(Dim_Product,'Table'[Totalamount])
+		formatString: 0
+		lineageTag: 4c21d065-3ee1-4447-810d-db05644d8862
+
+	measure maxxproduct2 = MAXX(VALUES(Dim_Product[ProductID]),CALCULATE(MAX(Fact_Sales_5Years[TotalAmount])))
+		formatString: 0
+		lineageTag: 4badaff4-30c5-4c8b-9b89-ada3e53721aa
+
+	measure Measure = CONCATENATEX(TOPN(1,VALUES(Dim_Product[ProductID]),[Totalamount],DESC),Dim_Product[ProductID])
+		lineageTag: 472492bd-9122-462e-9435-d351baa624b2
+
+	measure maxline = MAXX(ALLSELECTED(DateTable[Mname]),'Table'[Totalamount])
+		formatString: 0
+		lineageTag: 73b6c2d4-8ba1-4c63-9014-23a2a4162582
+
+	measure 'Measure 2' = IF('Table'[Totalamount] = [maxline],'Table'[Totalamount],BLANK())
+		formatString: 0
+		lineageTag: be04a525-cb0d-4796-ba6d-27e2b075a4b5
+
+	measure lastyear = CALCULATE([Totalamount],SAMEPERIODLASTYEAR(DateTable[Date]))
+		formatString: 0
+		lineageTag: 76dda545-0604-4fd4-8600-ffe1baf8c3a7
+
+	measure 'Measure 3' =
+			
+			// var b = [Totalamount]
+			VAR a = CALCULATE([Totalamount],SAMEPERIODLASTYEAR(DateTable[Date]))
+			var diff = IF(a <> BLANK(),[Totalamount] - a)
+			var f = IF(a <> BLANK(), DIVIDE(diff,a))
+			// var per = DIVIDE(diff,a)
+			var sys = IF(f <> BLANK(),IF(f > 0, "▲", "▼"))
+			RETURN IF(a <> BLANK(),diff & "|" & FORMAT(f, "0.000") & "|" & sys)
+		lineageTag: 494bce87-96bc-463a-b1be-90e1a2dfd495
+
+	measure 'Measure 4' =
+			
+			VAR a = CALCULATE([Totalamount],SAMEPERIODLASTYEAR(DateTable[Date]))
+			var diff = [Totalamount] - a
+			var per = DIVIDE(diff,a)
+			var sys = IF(diff > 0, "green", "red")
+			RETURN sys
+		lineageTag: 9aaf0189-f978-45c8-98e4-6d91824f5728
+
+	measure 'previous m' = CALCULATE([Totalamount],PREVIOUSMONTH(DateTable[Date]))
+		formatString: 0
+		lineageTag: a02e9dc0-f5e0-41f6-b540-c07fdfcbba8c
+
+	measure top = SELECTEDVALUE('Table (3)'[value])
+		formatString: 0
+		lineageTag: 724fb491-6348-4d35-84d9-19da53e26108
+
+	measure pry = CALCULATE([Totalamount],SAMEPERIODLASTYEAR(DateTable[Date]))
+		formatString: 0
+		lineageTag: 639b36ce-482f-446c-a519-ae1117f27aff
+
+	measure 'Measure 5' = IF([Totalamount] <> BLANK() && [pry] <> BLANK(), [Totalamount]-[pry])
+		formatString: 0
+		lineageTag: d13db19c-cff4-4fc9-b69f-5cef16834588
+
+	measure 'top bot' = ```
+			
+			var a = TOPN(3,ALL(Dim_Customer[City]),'Table'[Totalamount],DESC)
+			var f = TOPN(3,ALL(Dim_Customer[City]),'Table'[Totalamount],ASC)
+			var b = CALCULATE([Totalamount],KEEPFILTERS(a))
+			var g = CALCULATE([Totalamount],KEEPFILTERS(f))
+			
+			var r = RANKX(ALL(Dim_Customer[City]),[Totalamount],,DESC,Dense)
+			var rr = RANKX(ALL(Dim_Customer),[Totalamount],,ASC,Dense)
+			var c = SELECTEDVALUE('Table (4)'[n], "top")
+			var d = IF(c = "top" , r,rr)
+			var gg = IF(d <= 3,[Totalamount])
+			RETURN gg
+			
+			```
+		formatString: 0
+		lineageTag: adda4306-a000-40a3-96b2-5782fc1fc853
+
+	measure bottop = ```
+			
+			var a = TOPN(3,ALL(Dim_Customer[City]),'Table'[Totalamount],DESC)
+			var f = TOPN(3,ALL(Dim_Customer[City]),'Table'[Totalamount],ASC)
+			var b = CALCULATE([Totalamount],KEEPFILTERS(a))
+			var g = CALCULATE([Totalamount],KEEPFILTERS(f))
+			
+			var r = RANKX(ALL(Dim_Customer[City]),[Totalamount],,DESC,Dense)
+			var rr = RANKX(ALL(Dim_Customer),[Totalamount],,ASC,Dense)
+			var c = SELECTEDVALUE('Table (4)'[n], "top")
+			var d = IF(c = "top" , b,g)
+			var gg = IF(d <= 3,[Totalamount])
+			RETURN d
+			
+			
+			```
+		formatString: 0
+		lineageTag: f3d4c3e0-2287-46c7-a8df-cfd73904195d
+
+	measure topbotselect = SELECTEDVALUE('Table (4)'[n])
+		lineageTag: 5e538a10-8a26-4134-914e-5e779f684c01
+
+	column Date
+		formatString: dd/mm/yyyy
+		lineageTag: 16db63b5-9edf-4383-a31e-2cbd6d911fec
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isDateTimeCustom":true}
+
+	column Month
+		formatString: 0
+		lineageTag: 4a853627-c866-49a8-b5de-6fb9377aa537
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Month]
+
+		annotation SummarizationSetBy = Automatic
+
+	column year
+		formatString: 0
+		lineageTag: 0bd4beb3-5d9b-49e0-90b7-70fed142a237
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [year]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mname
+		lineageTag: 50825278-fa07-4236-9a9b-c39c24c2d1a5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mname]
+		sortByColumn: Month
+
+		annotation SummarizationSetBy = Automatic
+
+	partition DateTable = calculated
+		mode: import
+		source = ADDCOLUMNS(CALENDAR(MIN(Fact_Sales_5Years[Date]),MAX(Fact_Sales_5Years[Date])),"Month",MONTH([Date]),"year",YEAR([Date]),"Mname",FORMAT([Date],"mmm"))
+
+	annotation PBI_Id = 5796d05c81394c178b3c94867ba764f2
+

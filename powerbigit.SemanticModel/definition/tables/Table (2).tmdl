@@ -1,0 +1,31 @@
+table 'Table (2)'
+	lineageTag: 3e16f25a-320e-49c2-a51d-51ff77b2d9bb
+
+	measure 'Max date' =
+			
+			var a = EOMONTH(MAX(DateTable[Date]),-2)+1
+			var b = EDATE(MIN(DateTable[Date]),0)-1
+			var d = CALCULATE([Totalamount],DATESBETWEEN(DateTable[Date],a,b))
+			RETURN d
+		formatString: 0
+		lineageTag: 53bfd484-b1a4-45ee-8c16-c146e7a4b480
+
+	column Column1
+		dataType: string
+		lineageTag: 0d152887-4173-4dae-94a6-9d4ede39e809
+		summarizeBy: none
+		sourceColumn: Column1
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Table (2)' = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,118 @@
+table 'Table 2'
+	lineageTag: 241e3a75-2386-4cba-ac72-06bbfd0027c5
+
+	column ID
+		formatString: 0
+		lineageTag: b6779bb8-4203-4cdf-be8e-edf6463f4dfa
+		summarizeBy: count
+		isNameInferred
+		sourceColumn: [ID]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Name
+		lineageTag: 616f65de-50fb-4eee-bff0-038cc1845e75
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Name]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Description
+		lineageTag: 0eba77d8-827c-40ca-b56e-e612c24cad37
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Description]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Expression
+		lineageTag: fa45a975-9fbb-4214-84e3-c2b2779835c4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Expression]
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsHidden
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 58798c6f-95e7-4108-a311-e616ae6a713d
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IsHidden]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DataCategory
+		lineageTag: ddf28111-9f52-48ab-abbd-4d7145f2bf22
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DataCategory]
+
+		annotation SummarizationSetBy = Automatic
+
+	column LineageTag
+		lineageTag: 6dfafec7-6a06-4639-8d9c-49d7941477ea
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [LineageTag]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Model
+		lineageTag: f8086444-7ece-40a4-9a78-497047d2f6dc
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Model]
+
+		annotation SummarizationSetBy = Automatic
+
+	column StorageMode
+		lineageTag: 4e072a62-d642-4057-aee1-6a5769f027f6
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [StorageMode]
+
+		annotation SummarizationSetBy = Automatic
+
+	column TableStorage
+		lineageTag: 80bae1ea-4c69-49fd-a572-3df304a5c261
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [TableStorage]
+
+		annotation SummarizationSetBy = Automatic
+
+	column ShowAsVariationOnly
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c06fce89-979b-49b0-80d6-09eab5038615
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [ShowAsVariationOnly]
+
+		annotation SummarizationSetBy = Automatic
+
+	column IsPrivate
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7a6d8d20-9ae5-4c78-a19f-51417faa4a24
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [IsPrivate]
+
+		annotation SummarizationSetBy = Automatic
+
+	column CalculationGroupPrecedence
+		formatString: 0
+		lineageTag: bade204e-fd1b-4ccf-8e77-3018617d71d0
+		summarizeBy: sum
+		isNameInferred
+		sourceColumn: [CalculationGroupPrecedence]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Table 2' = calculated
+		mode: import
+		source = INFO.VIEW.TABLES()
+
+	annotation PBI_Id = 291fe28e7f9a4ad4ac22361de203930a
+

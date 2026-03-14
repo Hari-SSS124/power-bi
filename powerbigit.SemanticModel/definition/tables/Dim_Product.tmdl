@@ -1,0 +1,48 @@
+table Dim_Product
+	lineageTag: 96822e42-0e41-4793-8d3c-dd088df8cbaf
+
+	column ProductID
+		dataType: int64
+		formatString: 0
+		lineageTag: 10d3a7ac-9048-4418-9211-9d63a2f31c95
+		summarizeBy: none
+		sourceColumn: ProductID
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProductName
+		dataType: string
+		lineageTag: 1cda4636-e114-4274-9b0f-bd2dd1387436
+		summarizeBy: none
+		sourceColumn: ProductName
+
+		annotation SummarizationSetBy = Automatic
+
+	column Category
+		dataType: string
+		lineageTag: a5ab577d-87c1-4d98-afe0-e5607f559407
+		summarizeBy: none
+		sourceColumn: Category
+
+		annotation SummarizationSetBy = Automatic
+
+	column Brand
+		dataType: string
+		lineageTag: 165920d6-8353-4a80-b3f6-f271bcf4922e
+		summarizeBy: none
+		sourceColumn: Brand
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Product = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\mahes\OneDrive\Desktop\Dim_Product.csv"),[Delimiter=",", Columns=4, Encoding=1252, QuoteStyle=QuoteStyle.None]),
+				    #"Promoted Headers" = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    #"Changed Type" = Table.TransformColumnTypes(#"Promoted Headers",{{"ProductID", Int64.Type}, {"ProductName", type text}, {"Category", type text}, {"Brand", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

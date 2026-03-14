@@ -1,0 +1,29 @@
+table grp
+	lineageTag: 0a8f5f9f-cb22-41ae-a08d-55cec669fb3b
+
+	calculationGroup
+
+		calculationItem prm = CALCULATE(SELECTEDMEASURE(),PREVIOUSMONTH(DateTable[Date]))
+
+		calculationItem pry = CALCULATE(SELECTEDMEASURE(),SAMEPERIODLASTYEAR(DateTable[Date]))
+
+		calculationItem 'Calculation item' = SELECTEDMEASURE()
+
+	column grp2
+		dataType: string
+		lineageTag: 7a3ab6f6-a0ac-477b-8e1e-585af381a7e8
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: da7d0855-0e3d-4470-9829-c4dffa4c7065
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+

@@ -1,0 +1,80 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "21a8c06367328ce00824",
+  "position": {
+    "x": 639.595192915876,
+    "y": 152.20746363061355,
+    "z": 2000,
+    "height": 467.95698924731187,
+    "width": 621.78368121442122,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Customer"
+                    }
+                  },
+                  "Property": "City"
+                }
+              },
+              "queryRef": "Dim_Customer.City",
+              "nativeQueryRef": "City"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table"
+                    }
+                  },
+                  "Property": "selectedvalues"
+                }
+              },
+              "queryRef": "Table.selectedvalues",
+              "nativeQueryRef": "selectedvalues"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table"
+                    }
+                  },
+                  "Property": "hasonevalue"
+                }
+              },
+              "queryRef": "DateTable.hasonevalue",
+              "nativeQueryRef": "hasonevalue"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Table"
+                    }
+                  },
+                  "Property": "isinscope"
+                }
+              },
+              "queryRef": "DateTable.isinscope",
+              "nativeQueryRef": "isinscope"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

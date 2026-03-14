@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.6.0/schema.json",
+  "name": "174f4e1c1c73138aa824",
+  "position": {
+    "x": 592.63757115749524,
+    "y": 150.58823529411765,
+    "z": 2000,
+    "height": 123.06135357368754,
+    "width": 255.83807716635042,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DateTable"
+                    }
+                  },
+                  "Property": "topbotselect"
+                }
+              },
+              "queryRef": "DateTable.topbotselect",
+              "nativeQueryRef": "topbotselect"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}
